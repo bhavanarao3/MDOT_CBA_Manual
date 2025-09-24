@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Pipe Analysis Workbook - User Manual</title>
+    <style>
+        @media print {
+            body { margin: 0.5in; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 1in;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #0056b3;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .header h2 {
+            color: #666;
+            font-size: 18px;
+            font-weight: normal;
+            margin-top: 0;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h3 {
+            color: #0056b3;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .section h4 {
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .step-list {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        
+        .step-list li {
+            margin-bottom: 20px;
+        }
+        
+        .step-list li::before {
+            display: none;
+        }
+        
+        .bullet-list {
+            margin-left: 0;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        
+        .bullet-list li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #0056b3;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .criteria-table th,
+        .criteria-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .criteria-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .overview-box {
+            background-color: #e6f7ff;
+            border: 1px solid #b3e0ed;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Video Pipe Analysis: Cost-Benefit Workbook</h1>
+        <h2>User Manual for MDOT Officials</h2>
+        <p><strong>Version 1.0</strong> | <strong>Date:</strong> September 2025</p>
+    </div>
+
+    <div class="overview-box">
+        <h4>Purpose</h4>
+        <p>This web-based tool evaluates the financial viability of video pipe inspection technology investments by comparing <strong>Base Case</strong> (retrofitting existing robots with new sensors) versus <strong>Build Case</strong> (purchasing complete new systems) scenarios. The tool provides comprehensive Net Present Value (NPV) and Benefit-Cost Ratio (BCR) analysis to support informed decision-making.</p>
+    </div>
+
+    <div class="section">
+        <h3>Operating Instructions</h3>
+        <ol class="step-list">
+            <li><strong>Set Financial Parameters</strong>
+                <ul class="bullet-list">
+                    <li><strong>Discount Rate (%):</strong> Enter your organization's cost of capital (default: 7%)</li>
+                    <li><strong>Lifetime (Years):</strong> Set the analysis period for the investment (default: 10 years)</li>
+                    <li>The tool automatically calculates the Present Value (PV) Factor for discounting future costs and benefits</li>
+                </ul>
+            </li>
+            
+            <li><strong>Enter Cost Data</strong>
+                <ul class="bullet-list">
+                    <li><strong>Collapsible Groups:</strong> Click the arrow (►/▼) next to group headers to expand/collapse cost details</li>
+                    <li><strong>Base Case:</strong> Costs for retrofitting existing CUES and Envirosight robots with new sensors</li>
+                    <li><strong>Build Case:</strong> Costs for complete new systems (CUES Ultra Short III, Redzone, Rausch)</li>
+                    <li><strong>Cost Types:</strong>
+                        <ul>
+                            <li><strong>Capital:</strong> One-time upfront costs (no PV factor applied)</li>
+                            <li><strong>O&M:</strong> Annual operating & maintenance costs (PV factor applied)</li>
+                            <li><strong>R&R:</strong> Annual repair & replacement costs (PV factor applied)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            
+            <li><strong>Configure Benefits</strong>
+                <ul class="bullet-list">
+                    <li>Review pre-loaded benefit categories (15 default benefits included)</li>
+                    <li>Enter annual benefit values for both Base Case and Build Case</li>
+                    <li>Use <strong>"Selected?" checkbox</strong> to include/exclude benefits from calculations</li>
+                    <li>Add custom benefits using "Add Benefit Item" button</li>
+                    <li>All benefits are treated as annual values over the project lifetime</li>
+                </ul>
+            </li>
+            
+            <li><strong>Review Financial Results</strong>
+                <ul class="bullet-list">
+                    <li><strong>Net Present Value (NPV):</strong> Benefits minus costs (positive = financially viable)</li>
+                    <li><strong>Benefit-Cost Ratio (BCR):</strong> Benefits divided by costs (>1.0 = financially viable)</li>
+                    <li>Color coding: Green for positive/viable, red for negative/unviable</li>
+                    <li>Separate calculations for Base Case and Build Case</li>
+                </ul>
+            </li>
+            
+            <li><strong>Conduct Visual Analysis</strong>
+                <ul class="bullet-list">
+                    <li><strong>Lifecycle Cost Composition:</strong> Stacked bar chart showing Capital, O&M, and R&R costs by case</li>
+                    <li><strong>NPV & BCR Comparison:</strong> Combined chart with NPV bars and BCR line</li>
+                    <li><strong>Sensitivity Analysis:</strong> Adjust all costs/benefits by ±20% using the slider</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h3>Decision Criteria</h3>
+        <div class="highlight-box">
+            <h4>Financial Viability Indicators</h4>
+            <ul class="bullet-list">
+                <li><strong>NPV > $0:</strong> Investment creates value</li>
+                <li><strong>BCR > 1.0:</strong> Benefits exceed costs</li>
+                <li><strong>Comparative Analysis:</strong> Higher NPV and BCR indicate better option between Base and Build cases</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Advanced Features</h3>
+        <h4>Sensitivity Analysis</h4>
+        <ul class="bullet-list">
+            <li>Use the slider to test how changes in costs/benefits affect NPV</li>
+            <li>Range: -20% to +20% adjustment to all values</li>
+            <li>Real-time updates to the "Adjusted NPV Comparison" chart</li>
+            <li>Helps identify sensitivity of investment decision to estimation uncertainty</li>
+        </ul>
+        
+        <h4>Data Management</h4>
+        <ul class="bullet-list">
+            <li><strong>Reset to Defaults:</strong> Restores all original data and parameters</li>
+            <li><strong>Add/Delete Functionality:</strong> Customize cost groups and benefit items</li>
+            <li><strong>Real-time Calculations:</strong> All totals and charts update automatically</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Best Practices for MDOT Implementation</h3>
+        <ol class="bullet-list">
+            <li>Start with conservative benefit estimates</li>
+            <li>Include only quantifiable, defensible benefits</li>
+            <li>Use MDOT-specific discount rates and project timelines</li>
+            <li>Test sensitivity to key assumptions</li>
+            <li>Document all assumptions in the "Notes" fields</li>
+            <li>Conduct peer review of benefit quantifications</li>
+            <li>Archive analysis results for future reference</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h3>Technical Specifications</h3>
+        <ul class="bullet-list">
+            <li>All calculations use standard NPV and BCR formulas</li>
+            <li>Capital costs are not discounted (Year 0 investment)</li>
+            <li>O&M and R&R costs are annualized and discounted over the project lifetime</li>
+            <li>Benefits are treated as annual flows and discounted appropriately</li>
+            <li>Web-based tool requires modern browser (Chrome, Firefox, Safari, Edge)</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Tool Access</h3>
+        <div class="highlight-box">
+            <h4>Web Application URL</h4>
+            <p><strong>Access the Video Pipe Analysis Cost-Benefit Workbook at:</strong><br>
+            <a href="https://bhavanarao3.github.io/MDOT_CBA_Analysis/" target="_blank">https://bhavanarao3.github.io/MDOT_CBA_Analysis/</a></p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Maryland Department of Transportation</strong><br>
+        Video Pipe Analysis Cost-Benefit Workbook - User Manual<br></p>
+    </div>
+</body>
+</html>
